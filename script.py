@@ -38,9 +38,9 @@ for f in frame_files:
         break;
 
 best_frame = int(best_match.split('_')[1].split('.')[0])
-startTime = math.floor(start_frame / framerate * 100) / 100
-endTime = math.floor(best_frame / framerate * 100) / 100
+startTime = math.ceil(start_frame / framerate * 100) / 100
+endTime = math.ceil(best_frame / framerate * 100) / 100
 
 print("Best loop frame:", best_match, "with diff", lowest_diff)
 print("Please run to extract loop:")
-print("ffmpeg -i data/video.mp4 -ss", startTime, "-to ", endTime," -c:v libx264 -crf 18 -preset veryfast -c:a copy data/loop_cycle.mp4")
+print("ffmpeg -i data/video.mp4 -ss", startTime, "-to ", endTime," -c:v libx264 -crf 18 -preset veryfast -an -c:a copy data/loop_cycle.mp4")

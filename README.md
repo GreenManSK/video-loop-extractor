@@ -11,6 +11,6 @@ Look for something like `Stream #0:0: Video: h264 ... 1920x1080, 30 fps`
 5. Find number of frame you want to start from
 6. Decide minimal loop end
 7. Run `python .\script.py #frameRate #firstFrame #minimalLoopEnd`<br />
-Example: `python .\script.py #frameRate 346 100`
+Example: `python .\script.py 60 346 100`
 8. Run command outputted by the script<br />
-Example: `ffmpeg -i data/video.mp4 -ss 5.77 -to 13.77 -c:v libx264 -crf 18 -preset veryfast -c:a copy data/loop_cycle.mp4`
+Example: `ffmpeg -i data/video.mp4 -ss 5.77 -to 13.77 -c:v libx264 -crf 18 -preset veryfast -an -c:a copy data/loop_cycle.mp4`
